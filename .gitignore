@@ -28,6 +28,8 @@ UdnPatients.csv
 ORPHANETessentials.tsv
 ORPHANETall.tsv
 DecipherData.csv
+DecipherData_160925.csv
+phenopackets_160925.csv
 ClinVar.csv
 
 #the target folder

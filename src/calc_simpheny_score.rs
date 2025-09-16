@@ -26,6 +26,18 @@ pub fn calc_simpheny_score(ontology: &Arc<Ontology>, hit_terms: Vec<u32>, hit_ge
         // ClinVar values
         scale = 1.0334745692972533;
         dof = 3.8704387305049393;
+    } else if data_bg == "decipher" {
+        // Decipher values
+        scale = 1.0608591790995634;
+        dof = 3.7705287174826747;
+    } else if data_bg == "orpha" {
+        // ClinVar values
+        scale = 1.0631478192285695;
+        dof = 3.7624118938629243;
+    } else if data_bg == "pheno" {
+        // ClinVar values
+        scale = 1.0819539100315332;
+        dof = 3.6970151527835613;
     } else {
         // Default to UDN values if an invalid population is provided
         scale = 1.0703270447328037;

@@ -12,15 +12,15 @@ Currently there is a `amd64` tagged version that is compatable with our CHPC env
 
 ## Build With Docker Locally
 
-`docker build --platform linux/amd64 -t emersonlebleu/pheno_matcher_be_rust-server:amd64v2.1 .`
+`docker build --platform linux/amd64 -t emersonlebleu/pheno_matcher_be_rust-server:amd64v2.2 .`
 
 ## Push the container to docker hub THEN --> Pull the Container
 
-`singularity pull --name pheno_matcher_be_v2.1.sif docker://emersonlebleu/pheno_matcher_be_rust-server:amd64v2.1`
+`singularity pull --name pheno_matcher_be_v2.2.sif docker://emersonlebleu/pheno_matcher_be_rust-server:amd64v2.2`
 
 ## Then Run
 
-`singularity run --bind /ssd/emerson/pheno_matcher_be_rust/data/:/data pheno_matcher_be_v2.1.sif`
+`singularity run --bind /ssd/emerson/pheno_matcher_be_rust/data/:/data pheno_matcher_be_v2.2.sif`
 
 ## Details
 
@@ -54,5 +54,5 @@ Here we are using a container from the docker hub and running it with singularit
 **UPDATE** If there is already .sif built you can run something like
 
 ```
-singularity run --bind /ssd/emerson/pheno_matcher_be_rust/data/:/data pheno_matcher_be_1.3.sif
+singularity run --bind /ssd/emerson/pheno_matcher_be_rust/data/:/data pheno_matcher_be_2.2.sif
 ```
