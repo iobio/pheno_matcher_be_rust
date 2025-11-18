@@ -6,6 +6,7 @@ mod calc_simpheny_score;
 use warp::{Filter, path, reply, Rejection, Reply, http::StatusCode, http::Response, hyper::Body, cors};
 use std::sync::Arc;
 use std::collections::HashMap;
+use std::env;
 use rusqlite::{params, Connection, Result};
 use serde::{Deserialize, Serialize, de::IntoDeserializer};
 use serde_json::Result as SerdeResult;
@@ -13,6 +14,17 @@ use hpo::Ontology;
 
 #[tokio::main]
 async fn main() {
+
+    let mut args = env::args().skip(1);
+
+    let port: u16 = match args.next() {
+        Some(port_str) => {
+            port_str.parse()
+                .expect("port must be a valid integer between 0 and 65535")
+        },
+        None => 8911,
+    };
+
     // Overarching variables
     let ontology = Arc::new(Ontology::from_binary("/bin_hpo_file").unwrap()); //Production URL
     // let ontology = Arc::new(Ontology::from_binary("/Users/emerson/Documents/Code/pheno_matcher_be_rust/bin_hpo_file").unwrap()); //Development URL
@@ -681,7 +693,7 @@ async fn main() {
         .allow_headers(vec!["content-type"]);
 
     warp::serve(routes.with(cors))
-    .run(([127, 0, 0, 1], 8911))
+    .run(([127, 0, 0, 1], port))
         .await;
 }
 
