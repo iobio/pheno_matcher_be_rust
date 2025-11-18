@@ -54,7 +54,8 @@ def url_to_list_codes(url):
     with open(url) as f:
         data = f.readlines()
     data = [x.strip() for x in data]
-    values = [x.split('\t') for x in data[1:]]
+    values = [x.split('\t') for x in data[1:] if not x.startswith('#')]
+
     return [(x[0], x[1]) for x in values]
 
 genes_to_diseases = url_to_dict_g2d(genes_to_diseases_url)
